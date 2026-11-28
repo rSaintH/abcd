@@ -1,7 +1,16 @@
-﻿Dictionary<string, List<int>> bandasRegistradas = new Dictionary<string, List<int>>();
-bandasRegistradas.Add("Linkin Park", new List<int> { 10, 8, 6 });
-bandasRegistradas.Add("The Beatles", new List<int>());
-
+﻿using System.Runtime.Intrinsics.X86;
+using ScreenSound.Models;
+Dictionary<string, Banda> bandasRegistradas = new();
+Banda queen = new("Queen");
+queen.AdicionarNota(new Avaliacao(4));
+queen.AdicionarNota(new Avaliacao(9));
+queen.AdicionarNota(new Avaliacao(6));
+Banda beatles = new("Beatles");
+beatles.AdicionarNota(new Avaliacao(6));
+beatles.AdicionarNota(new Avaliacao(3));
+beatles.AdicionarNota(new Avaliacao(2));
+bandasRegistradas.Add("Queen", queen);
+bandasRegistradas.Add("Beatles", beatles);
 void ExibirLogo()
 {
     Console.WriteLine(@"
@@ -79,7 +88,7 @@ void RegistrarBanda()
     ExibirTituloDaOpcao("Registro das bandas");
     Console.Write("Digite o nome da banda que deseja registrar: ");
     string nomeDaBanda = Console.ReadLine()!;
-    bandasRegistradas.Add(nomeDaBanda, new List<int>());
+    bandasRegistradas.Add(nomeDaBanda, new Banda(nomeDaBanda));
     Console.WriteLine($"A banda {nomeDaBanda} foi registrada com sucesso!");
     Thread.Sleep(4000);
     Console.Clear();
@@ -120,10 +129,11 @@ void AvaliarUmaBanda()
     string nomeDaBanda = Console.ReadLine()!;
     if (bandasRegistradas.ContainsKey(nomeDaBanda))
     {
+        Banda banda = bandasRegistradas[nomeDaBanda];
         Console.Write($"Qual a nota que a banda {nomeDaBanda} merece: ");
-        int nota = int.Parse(Console.ReadLine()!);
-        bandasRegistradas[nomeDaBanda].Add(nota);
-        Console.WriteLine($"\nA nota {nota} foi registrada com sucesso para a banda {nomeDaBanda}");
+        Avaliacao nota = Avaliacao.Parse(Console.ReadLine()!);
+        banda.AdicionarNota(nota);
+        Console.WriteLine($"\nA nota {nota.Nota} foi registrada com sucesso para a banda {nomeDaBanda}");
         Thread.Sleep(2000);
         Console.Clear();
         ExibirOpcoesDoMenu();
@@ -147,8 +157,8 @@ void ExibirDetalhes()
     string nomeDaBanda = Console.ReadLine()!;
     if (bandasRegistradas.ContainsKey(nomeDaBanda))
     {
-        List<int> notasDaBanda = bandasRegistradas[nomeDaBanda];
-        Console.WriteLine($"\nA média da banda {nomeDaBanda} é {notasDaBanda.Average()}.");
+        List<Avaliacao> notasDaBanda = bandasRegistradas[nomeDaBanda].notas; //notas é uma lista de Avaliacao
+        Console.WriteLine($"\nA média da banda {nomeDaBanda} é {notasDaBanda.Average(avaliacao => avaliacao.Nota)}.");
         /**
         * ESPAÇO RESERVADO PARA COMPLETAR A FUNÇÃO
         */

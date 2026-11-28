@@ -1,6 +1,7 @@
-﻿class Musica
+﻿namespace ScreenSound.Models;
+class Musica
 {
-    public Musica(Banda artista, string nome)
+    internal Musica(Banda artista, string nome)
     {
         Artista = artista;
         Nome = nome;
