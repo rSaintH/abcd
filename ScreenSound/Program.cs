@@ -1,5 +1,6 @@
 ﻿using System.Runtime.Intrinsics.X86;
 using ScreenSound.Models;
+
 Dictionary<string, Banda> bandasRegistradas = new();
 Banda queen = new("Queen");
 queen.AdicionarNota(new Avaliacao(4));
