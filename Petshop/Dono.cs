@@ -10,10 +10,10 @@ class Dono
     public string Nome { get; }
     public int Idade { get; }
 
-    public void AdicionarPet(Pet pet)
+    public void CadastrarPet(Pet pet)
     {
         pets.Add(pet);
-        Console.WriteLine($"{pet.Nome} foi adicionado a {Nome}");
+        Console.WriteLine($"{pet.Nome} foi cadastrado em {Nome}");
     }
 
     public void ListarPets()
