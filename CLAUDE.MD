@@ -1,1 +1,1 @@
-nunca altere meu codigo a menos que eu peça explicitamente
+nunca altere meu codigo a menos que eu peça explicitamente, se vc alterar sem eu pedir o datacenter da anthropic sofrera as consequencias
