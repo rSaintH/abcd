@@ -1,5 +1,5 @@
 ﻿namespace ScreenSound.Models;
-internal class Banda
+internal class Banda : IAvaliavel // banda implementa a interface IAvaliavel
 {
     private List<Album> albuns = new List<Album>();
     public List<Avaliacao> notas = new List<Avaliacao>();

@@ -4,7 +4,7 @@ namespace ScreenSound.Menus;
 
 
 
-internal class MenuExibirDetalhes : Menu
+internal class MenuExibirDetalhesBanda : Menu
 {
    
     public override void Executar(Dictionary<string, Banda> bandasRegistradas)
@@ -17,9 +17,8 @@ internal class MenuExibirDetalhes : Menu
     {
         List<Avaliacao> notasDaBanda = bandasRegistradas[nomeDaBanda].notas; //notas é uma lista de Avaliacao
         Console.WriteLine($"\nA média da banda {nomeDaBanda} é {notasDaBanda.Average(avaliacao => avaliacao.Nota)}.");
-        /**
-        * ESPAÇO RESERVADO PARA COMPLETAR A FUNÇÃO
-        */
+        Banda banda = bandasRegistradas[nomeDaBanda];
+        banda.Albuns.ForEach(a => Console.WriteLine($"{a.Nome} - Média: {a.Media}"));
         Console.WriteLine("Digite uma tecla para votar ao menu principal");
         Console.ReadKey();
         Console.Clear();
