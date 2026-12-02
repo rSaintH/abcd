@@ -13,6 +13,9 @@ internal class MenuCriarDescricaoBanda : Menu
         {
             Banda banda = bandasRegistradas[nomeDaBanda];
             banda.AdicionarDescricao().Wait(); // o .Wait() funciona como um 'await', mas fica parado até o programa responder
+            Console.WriteLine("Descrição adicionada com sucesso!");
+            Console.WriteLine(banda.Descricao);
+            Util.LimparConsoleVoltar();
         }
         else
         {
