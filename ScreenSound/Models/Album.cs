@@ -39,4 +39,17 @@ internal class Album : IAvaliavel
         }
         Console.WriteLine($"\nPara ouvir este álbum inteiro você precisa de {DuracaoTotal}");
     }
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is Album other)
+        {
+            return Nome.Equals(other.Nome);
+        }
+        return false;
+    }
+    public override int GetHashCode()
+    {
+        return Nome.GetHashCode();
+    }
 }

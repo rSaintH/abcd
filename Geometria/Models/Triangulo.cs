@@ -3,7 +3,7 @@ using System.Security.Cryptography.X509Certificates;
 
 namespace Geometria.Models;
 using Geometria.Utils;
-internal class Triangulo : Forma
+internal class Triangulo : Forma, IForma
 {
     public Triangulo(double l1, double l2, double l3)
     {
@@ -46,13 +46,13 @@ internal class Triangulo : Forma
     
   
     public string Tipo { get; }
-    public override double CalcularArea()
+    public double CalcularArea()
     {
         double s = (L1 + L2 +L3) / 2;
         return Math.Pow((s*(s-L1)*(s-L2)*(s-L3)), 0.5);
     }
 
-    public override double CalcularPerimetro()
+    public double CalcularPerimetro()
     {
         return L1 + L2 + L3;
     }

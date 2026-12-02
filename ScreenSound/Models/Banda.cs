@@ -1,4 +1,6 @@
-﻿namespace ScreenSound.Models;
+﻿using ScreenSound.Menus;
+using ScreenSound.Utils;
+namespace ScreenSound.Models;
 internal class Banda : IAvaliavel // banda implementa a interface IAvaliavel
 {
     private List<Album> albuns = new List<Album>();
@@ -10,6 +12,8 @@ internal class Banda : IAvaliavel // banda implementa a interface IAvaliavel
     }
 
     public string Nome { get; }
+    private string? _descricao { get; set;}
+    public string? Descricao => _descricao;
     public double Media
     {
         get
@@ -18,8 +22,13 @@ internal class Banda : IAvaliavel // banda implementa a interface IAvaliavel
             else return notas.Average(avaliacao => avaliacao.Nota);
         }
     } // notas é uma LISTA de avaliações, e cada avaliação tem a propriedade Nota
-    public List<Album> Albuns => albuns;
+    public IReadOnlyList<Album> Albuns => albuns.AsReadOnly(); 
 
+    public async Task AdicionarDescricao()
+    {
+        string prompt = $"Crie uma descrição breve e informal para a banda {Nome}. A descrição deve incluir o nome da banda.";
+        _descricao = await DeepSeekService.SendAsync(prompt);
+    }
     public void AdicionarAlbum(Album album) 
     { 
         albuns.Add(album);
@@ -37,5 +46,18 @@ internal class Banda : IAvaliavel // banda implementa a interface IAvaliavel
         {
             Console.WriteLine($"Álbum: {album.Nome} ({album.DuracaoTotal})");
         }
+    }
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is Banda other)
+        {
+            return Nome.Equals(other.Nome);
+        }
+        return false;
+    }
+    public override int GetHashCode()
+    {
+        return Nome.GetHashCode();
     }
 }

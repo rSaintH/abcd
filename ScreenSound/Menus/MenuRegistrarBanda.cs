@@ -1,4 +1,5 @@
 using ScreenSound.Models;
+using ScreenSound.Utils;
 namespace ScreenSound.Menus;
 
 internal class MenuRegistrarBanda : Menu
@@ -11,7 +12,6 @@ internal class MenuRegistrarBanda : Menu
     string nomeDaBanda = Console.ReadLine()!;
     bandasRegistradas.Add(nomeDaBanda, new Banda(nomeDaBanda));
     Console.WriteLine($"A banda {nomeDaBanda} foi registrada com sucesso!");
-    Thread.Sleep(4000);
-    Console.Clear();
+    Util.LimparConsoleVoltar();
     }
 }

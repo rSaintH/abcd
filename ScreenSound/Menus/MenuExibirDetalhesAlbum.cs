@@ -17,6 +17,7 @@ internal class MenuExibirDetalhesAlbum : Menu
             Console.Write("Digite o nome do álbum que deseja visualizar: ");
             string nomeDoAlbum = Console.ReadLine()!;
             Album? album = banda.Albuns.FirstOrDefault(a => a.Nome == nomeDoAlbum);
+            
             if (album is not null)
             {
                 Console.WriteLine($"A média do álbum é {album.Media}");

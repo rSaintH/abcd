@@ -22,8 +22,7 @@ internal class MenuAvaliarAlbum : Menu
                 Avaliacao nota = Avaliacao.Parse(Console.ReadLine()!);
                 album.AdicionarNota(nota);
                 Console.WriteLine($"\nA nota {nota.Nota} foi registrada com sucesso para o álbum {nomeDoAlbum}");
-                Thread.Sleep(2000);
-                Console.Clear(); 
+                Util.LimparConsoleVoltar();
             }
             else
             {

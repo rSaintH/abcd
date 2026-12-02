@@ -9,3 +9,4 @@ internal static class Util
         Console.Clear();
     }
 }
+

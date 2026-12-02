@@ -1,7 +1,10 @@
 ﻿using System.Runtime.Intrinsics.X86;
 using ScreenSound.Models;
 using ScreenSound.Menus;
-using System.Net;
+using ScreenSound.Utils;
+
+
+
 Dictionary<string, Banda> bandasRegistradas = new();
 Banda queen = new("Queen");
 queen.AdicionarNota(new Avaliacao(4));
@@ -34,6 +37,7 @@ opcoes.Add(4, new MenuAvaliarBanda());
 opcoes.Add(5, new MenuAvaliarAlbum());
 opcoes.Add(6, new MenuExibirDetalhesBanda());
 opcoes.Add(7, new MenuExibirDetalhesAlbum());
+opcoes.Add(8, new MenuCriarDescricaoBanda());
 opcoes.Add(-1, new MenuSair());
 
 void ExibirLogo()
@@ -60,6 +64,7 @@ void ExibirOpcoesDoMenu()
     Console.WriteLine("Digite 5 para avaliar um álbum");
     Console.WriteLine("Digite 6 para exibir os detalhes de uma banda");
     Console.WriteLine("Digite 7 para exibir os detalhes de um álbum");
+    Console.WriteLine("Digite 8 para criar a descrição de uma banda");
     Console.WriteLine("Digite -1 para sair");
 
     Console.Write("\nDigite a sua opção: ");

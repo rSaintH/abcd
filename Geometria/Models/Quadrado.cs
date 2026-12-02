@@ -1,6 +1,6 @@
 namespace Geometria.Models;
 using Geometria.Utils;
-internal class Quadrado : Forma
+internal class Quadrado : Forma, IForma
 {
     public Quadrado(double lado)
     {
@@ -13,12 +13,12 @@ internal class Quadrado : Forma
     public double Lado { get; }
     public string FormaG = "Quadrado";
 
-    public override double CalcularArea()
+    public double CalcularArea()
     {
         return Lado * Lado;
     }
 
-    public override double CalcularPerimetro()
+    public double CalcularPerimetro()
     {
         return Lado * 4;
     }

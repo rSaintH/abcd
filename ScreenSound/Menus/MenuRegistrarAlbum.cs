@@ -1,5 +1,6 @@
 namespace ScreenSound.Menus;
 using ScreenSound.Models;
+using ScreenSound.Utils;
 
 internal class MenuRegistrarAlbum : Menu
 {
@@ -21,7 +22,7 @@ internal class MenuRegistrarAlbum : Menu
         } else
         {
             Console.WriteLine("Essa banda não existe");
-            Thread.Sleep(2000);
+            Util.LimparConsoleVoltar();
         }
     }
 }
